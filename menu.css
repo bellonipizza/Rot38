@@ -1,0 +1,65 @@
+/* Menu horizontal RomanBRuni.net
+   Salve como /menu.css e inclua em todas as páginas:
+   <link rel="stylesheet" href="/menu.css"> */
+
+:root {
+  /* Ajuste para as cores reais do site */
+  --menu-bg: #f4efe6;
+  --menu-text: #1c1c1c;
+  --menu-accent: #8a1c1c;
+  --menu-line: rgba(0, 0, 0, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --menu-bg: #141414;
+    --menu-text: #eee8dc;
+    --menu-accent: #e0735f;
+    --menu-line: rgba(255, 255, 255, 0.22);
+  }
+}
+
+.menu-site {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--menu-bg);
+  border-bottom: 1px solid var(--menu-line);
+}
+
+.menu-site ul {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem 1.75rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  list-style: none;
+  overflow-x: auto;          /* no celular, rola para o lado em vez de quebrar */
+  scrollbar-width: none;
+}
+
+.menu-site ul::-webkit-scrollbar { display: none; }
+
+.menu-site a {
+  display: block;
+  padding: 0.35rem 0;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.95rem;
+  color: var(--menu-text);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.menu-site a:hover,
+.menu-site a:focus-visible,
+.menu-site a[aria-current="page"] {
+  color: var(--menu-accent);
+  border-bottom-color: var(--menu-accent);
+}
+
+@media (max-width: 640px) {
+  .menu-site ul { justify-content: flex-start; gap: 1.25rem; }
+  .menu-site a { font-size: 0.9rem; }
+}
